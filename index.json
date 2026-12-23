@@ -18,12 +18,12 @@
     "files": ["extension.json", "quick-note.ps1"]
   },
   {
-    "name": "system-helper",
-    "title": "Sistema",
-    "description": "Mostra informazioni sul PC e gli indirizzi IP locali",
+    "name": "accordatore",
+    "title": "Accordatore",
+    "description": "Accordatore per violino: suona le 12 note e imposta la frequenza del La (per esempio 442 Hz)",
     "version": "1.0.0",
     "author": "Jenny (JaJy01)",
-    "path": "extensions/system-helper",
-    "files": ["extension.json", "system-helper.ps1"]
+    "path": "extensions/accordatore",
+    "files": ["extension.json", "accordatore.ps1"]
   }
 ]
