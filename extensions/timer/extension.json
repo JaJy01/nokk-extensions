@@ -1,0 +1,19 @@
+{
+  "name": "timer",
+  "title": "Timer",
+  "description": "Avvia un timer e mostra un avviso alla scadenza",
+  "version": "1.0.0",
+  "icon": "TM",
+  "script": "timer.ps1",
+  "timeout": 15,
+  "commands": [
+    {
+      "name": "start",
+      "title": "Avvia timer",
+      "description": "Scrivi la durata, per esempio: timer 5",
+      "keywords": ["timer", "promemoria", "minuti", "secondi", "conto alla rovescia"],
+      "icon": "TM",
+      "confirm": false
+    }
+  ]
+}

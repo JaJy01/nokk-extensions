@@ -1,0 +1,29 @@
+[
+  {
+    "name": "timer",
+    "title": "Timer",
+    "description": "Avvia un timer e mostra un avviso alla scadenza",
+    "version": "1.0.0",
+    "author": "Jenny (JaJy01)",
+    "path": "extensions/timer",
+    "files": ["extension.json", "timer.ps1"]
+  },
+  {
+    "name": "quick-note",
+    "title": "Note rapide",
+    "description": "Salva, elenca e apri le tue note rapide",
+    "version": "1.0.0",
+    "author": "Jenny (JaJy01)",
+    "path": "extensions/quick-note",
+    "files": ["extension.json", "quick-note.ps1"]
+  },
+  {
+    "name": "system-helper",
+    "title": "Sistema",
+    "description": "Mostra informazioni sul PC e gli indirizzi IP locali",
+    "version": "1.0.0",
+    "author": "Jenny (JaJy01)",
+    "path": "extensions/system-helper",
+    "files": ["extension.json", "system-helper.ps1"]
+  }
+]
