@@ -2,8 +2,8 @@
   {
     "name": "timer",
     "title": "Timer",
-    "description": "Avvia un timer e mostra un avviso alla scadenza",
-    "version": "1.0.0",
+    "description": "Avvia uno o piu timer con nome e mostra un avviso alla scadenza",
+    "version": "1.1.0",
     "author": "Jenny (JaJy01)",
     "path": "extensions/timer",
     "files": ["extension.json", "timer.ps1"]
@@ -11,8 +11,8 @@
   {
     "name": "quick-note",
     "title": "Note rapide",
-    "description": "Salva, elenca e apri le tue note rapide",
-    "version": "1.0.0",
+    "description": "Salva, cerca, elenca, cancella e apri le tue note rapide",
+    "version": "1.1.0",
     "author": "Jenny (JaJy01)",
     "path": "extensions/quick-note",
     "files": ["extension.json", "quick-note.ps1"]
@@ -20,10 +20,91 @@
   {
     "name": "accordatore",
     "title": "Accordatore",
-    "description": "Accordatore per violino: suona le 12 note e imposta la frequenza del La (per esempio 442 Hz)",
-    "version": "1.0.0",
+    "description": "Accordatore per violino: suona le 12 note, accorda le 4 corde e imposta la frequenza del La (per esempio 442 Hz)",
+    "version": "1.1.0",
     "author": "Jenny (JaJy01)",
     "path": "extensions/accordatore",
     "files": ["extension.json", "accordatore.ps1"]
+  },
+  {
+    "name": "convertitore",
+    "title": "Convertitore",
+    "description": "Conversioni di unita e valute: lunghezza, peso, temperatura, tempo, volume, euro e dollari",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/convertitore",
+    "files": ["extension.json", "convertitore.ps1"]
+  },
+  {
+    "name": "calcolatrice",
+    "title": "Calcolatrice",
+    "description": "Calcolatrice sicura con percentuali, potenze e radici",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/calcolatrice",
+    "files": ["extension.json", "calcolatrice.ps1"]
+  },
+  {
+    "name": "dadi",
+    "title": "Dadi e sorteggi",
+    "description": "Tira dadi, lancia una moneta e scegli tra piu opzioni",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/dadi",
+    "files": ["extension.json", "dadi.ps1"]
+  },
+  {
+    "name": "password",
+    "title": "Generatore di password",
+    "description": "Genera password casuali in locale con un generatore crittografico. Niente viene salvato",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/password",
+    "files": ["extension.json", "password.ps1"]
+  },
+  {
+    "name": "ricerca-veloce",
+    "title": "Ricerca veloce",
+    "description": "Apre il browser con una ricerca su Google, Wikipedia, YouTube, Maps o GitHub",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/ricerca-veloce",
+    "files": ["extension.json", "ricerca-veloce.ps1"]
+  },
+  {
+    "name": "pc",
+    "title": "Controllo PC",
+    "description": "Volume, blocco schermo, spegnimento, sospensione, cestino e schermo spento",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/pc",
+    "files": ["extension.json", "pc.ps1"]
+  },
+  {
+    "name": "caffeina",
+    "title": "Caffeina",
+    "description": "Mantiene lo schermo acceso e impedisce la sospensione fino a disattivazione",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/caffeina",
+    "files": ["extension.json", "caffeina.ps1"]
+  },
+  {
+    "name": "appunti",
+    "title": "Appunti rapidi",
+    "description": "Salva, elenca e copia appunti in un file separato dalle note",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/appunti",
+    "files": ["extension.json", "appunti.ps1"]
+  },
+  {
+    "name": "rete",
+    "title": "Rete",
+    "description": "Informazioni di rete in sola lettura: IP, WiFi e ping",
+    "version": "1.0.0",
+    "author": "Franz (MrFranz2010)",
+    "path": "extensions/rete",
+    "files": ["extension.json", "rete.ps1"]
   }
 ]

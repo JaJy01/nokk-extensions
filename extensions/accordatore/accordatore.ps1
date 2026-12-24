@@ -90,6 +90,7 @@ function Show-Help([double]$a4) {
     Write-Output "Accordatore per violino"
     Write-Output "Note: Do, Do#, Re, Re#, Mi, Fa, Fa#, Sol, Sol#, La, La#, Si (anche diesis e bemolle)."
     Write-Output 'Suona una nota: scrivi per esempio "accordatore la" oppure "accordatore mi 5" (ottava 3-6, default 4).'
+    Write-Output 'Accorda il violino: scrivi "accordatore accorda" (Sol3, Re4, La4, Mi5 in sequenza).'
     Write-Output 'Elenca le frequenze: scrivi "accordatore note".'
     Write-Output 'Imposta il La: scrivi "accordatore imposta il La a 442" (da 415 a 466 Hz).'
     Write-Output "La di riferimento attuale: $(Format-Freq $a4) Hz."
@@ -176,6 +177,25 @@ switch ($command) {
         }
         Save-A4 $value
         Write-Output "La4 impostato a $(Format-Freq $value) Hz. Tutte le note seguono questo valore."
+    }
+    "accorda" {
+        if (-not ("NokkAccordatoreTone" -as [type])) {
+            Add-Type -TypeDefinition $toneCode -Language CSharp
+        }
+        $strings = @(
+            @{ Name = "Sol3"; Pitch = 7; Octave = 3 },
+            @{ Name = "Re4"; Pitch = 2; Octave = 4 },
+            @{ Name = "La4"; Pitch = 9; Octave = 4 },
+            @{ Name = "Mi5"; Pitch = 4; Octave = 5 }
+        )
+        $stringMs = 1500
+        Write-Output "Accordo del violino (La = $(Format-Freq $a4) Hz):"
+        foreach ($s in $strings) {
+            $frequency = Get-NoteFrequency $a4 $s.Pitch $s.Octave
+            [NokkAccordatoreTone]::Play($frequency, $stringMs)
+            Write-Output "$($s.Name) - $(Format-Freq $frequency) Hz"
+            Start-Sleep -Milliseconds 250
+        }
     }
     "note" {
         Show-Notes $a4

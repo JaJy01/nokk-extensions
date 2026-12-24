@@ -1,0 +1,29 @@
+{
+  "name": "password",
+  "title": "Generatore di password",
+  "description": "Genera password casuali in locale con un generatore crittografico. Niente viene salvato",
+  "version": "1.0.0",
+  "icon": "PW",
+  "script": "password.ps1",
+  "timeout": 10,
+  "commands": [
+    {
+      "name": "genera",
+      "title": "Genera una password",
+      "description": "Scrivi la lunghezza (default 16, tra 8 e 64). Esempi: password 16, password 20 senza simboli, password 24 senza numeri",
+      "keywords": ["password", "genera", "casuale", "sicura", "generatore", "senza simboli", "senza numeri"],
+      "icon": "PW",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "frasetta",
+      "title": "Genera una frasetta",
+      "description": "Genera una frasetta di parole casuali (default 4, tra 3 e 8), per esempio: frasetta 5",
+      "keywords": ["frasetta", "passphrase", "parole", "password", "genera", "casuale"],
+      "icon": "PW",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "calcolatrice",
+  "title": "Calcolatrice",
+  "description": "Calcolatrice sicura con percentuali, potenze e radici",
+  "version": "1.0.0",
+  "icon": "CL",
+  "script": "calcolatrice.ps1",
+  "timeout": 10,
+  "commands": [
+    {
+      "name": "calcola",
+      "title": "Calcola un'espressione",
+      "description": "Scrivi l'espressione, per esempio: (120*4)/3, 12,5 + 7, 25% di 80, 80 - 15%, radice di 2, 2^10",
+      "keywords": ["calcola", "calcolatrice", "conta", "percentuale", "radice", "potenza", "somma", "matematica"],
+      "icon": "CL",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "aiuto",
+      "title": "Calcolatrice: aiuto",
+      "description": "Come usare la calcolatrice e quali operazioni sono ammesse",
+      "keywords": ["calcolatrice", "calcola", "aiuto", "come", "esempi"],
+      "icon": "CL",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

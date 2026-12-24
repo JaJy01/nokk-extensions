@@ -1,0 +1,38 @@
+{
+  "name": "appunti",
+  "title": "Appunti rapidi",
+  "description": "Salva, elenca e copia appunti in un file separato dalle note",
+  "version": "1.0.0",
+  "icon": "AP",
+  "script": "appunti.ps1",
+  "timeout": 10,
+  "commands": [
+    {
+      "name": "salva",
+      "title": "Salva un appunto",
+      "description": "Scrivi il testo dopo il comando, per esempio: appunti salva chiamare Marco",
+      "keywords": ["appunti", "appunto", "salva", "copia", "ritaglio", "nota"],
+      "icon": "AP",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "elenca",
+      "title": "Elenca gli appunti",
+      "description": "Mostra gli ultimi 20 appunti come schede da copiare",
+      "keywords": ["appunti", "elenca", "elenco", "ultimi", "copia", "schede"],
+      "icon": "AP",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "copia",
+      "title": "Copia l'ultimo appunto",
+      "description": "Copia l'ultimo appunto salvato oppure il testo scritto dopo il comando",
+      "keywords": ["appunti", "copia", "incolla", "ultimo", "ritaglio"],
+      "icon": "AP",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

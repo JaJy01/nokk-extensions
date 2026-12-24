@@ -1,0 +1,92 @@
+{
+  "name": "pc",
+  "title": "Controllo PC",
+  "description": "Volume, blocco schermo, spegnimento, sospensione, cestino e schermo spento",
+  "version": "1.0.0",
+  "icon": "PC",
+  "script": "pc.ps1",
+  "timeout": 15,
+  "commands": [
+    {
+      "name": "volume-su",
+      "title": "Alza il volume",
+      "description": "Alza il volume di qualche passo",
+      "keywords": ["volume", "su", "alza", "audio", "piu"],
+      "icon": "VS",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "volume-giu",
+      "title": "Abbassa il volume",
+      "description": "Abbassa il volume di qualche passo",
+      "keywords": ["volume", "giu", "abbassa", "audio", "meno"],
+      "icon": "VG",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "muto",
+      "title": "Silenzia o riattiva l'audio",
+      "description": "Premi il tasto del silenziamento audio",
+      "keywords": ["muto", "mute", "silenziamento", "silenzia", "audio"],
+      "icon": "MU",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "blocca",
+      "title": "Blocca lo schermo",
+      "description": "Blocca la sessione di Windows",
+      "keywords": ["blocca", "blocco", "schermo", "sessione", "lock"],
+      "icon": "LK",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "spegni",
+      "title": "Spegni il PC",
+      "description": "Spegne il PC tra 60 secondi. Puoi annullare con pc annulla",
+      "keywords": ["spegni", "spegnimento", "shutdown", "arresta"],
+      "icon": "SP",
+      "confirm": true,
+      "timeout": 10
+    },
+    {
+      "name": "annulla",
+      "title": "Annulla lo spegnimento",
+      "description": "Annulla uno spegnimento programmato",
+      "keywords": ["annulla", "spegni", "spegnimento", "shutdown"],
+      "icon": "AN",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "sospendi",
+      "title": "Sospendi il PC",
+      "description": "Mette il PC in sospensione",
+      "keywords": ["sospendi", "sospensione", "sleep", "iberna", "pausa"],
+      "icon": "SU",
+      "confirm": true,
+      "timeout": 20
+    },
+    {
+      "name": "cestino",
+      "title": "Svuota il cestino",
+      "description": "Svuota il cestino senza finestre di conferma",
+      "keywords": ["cestino", "svuota", "pulizia", "riciclo"],
+      "icon": "CS",
+      "confirm": true,
+      "timeout": 15
+    },
+    {
+      "name": "spegni-schermo",
+      "title": "Spegni lo schermo",
+      "description": "Spegne solo il monitor",
+      "keywords": ["schermo", "spegni", "monitor", "display"],
+      "icon": "SS",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

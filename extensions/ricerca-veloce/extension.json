@@ -1,0 +1,56 @@
+{
+  "name": "ricerca-veloce",
+  "title": "Ricerca veloce",
+  "description": "Apre il browser con una ricerca su Google, Wikipedia, YouTube, Maps o GitHub",
+  "version": "1.0.0",
+  "icon": "RC",
+  "script": "ricerca-veloce.ps1",
+  "timeout": 10,
+  "commands": [
+    {
+      "name": "google",
+      "title": "Cerca su Google",
+      "description": "Scrivi la ricerca, per esempio: cerca su google ricetta lasagne",
+      "keywords": ["google", "cerca", "ricerca", "web", "browser"],
+      "icon": "GO",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "wikipedia",
+      "title": "Cerca su Wikipedia",
+      "description": "Scrivi la ricerca, per esempio: cerca su wikipedia Alan Turing oppure wiki Alan Turing",
+      "keywords": ["wikipedia", "wiki", "cerca", "enciclopedia", "browser"],
+      "icon": "WK",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "youtube",
+      "title": "Cerca su YouTube",
+      "description": "Scrivi la ricerca, per esempio: cerca su youtube violino",
+      "keywords": ["youtube", "video", "cerca", "browser"],
+      "icon": "YT",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "maps",
+      "title": "Cerca su Google Maps",
+      "description": "Scrivi il luogo, per esempio: cerca su maps Roma",
+      "keywords": ["maps", "mappe", "mappa", "cerca", "luogo", "indirizzo", "browser"],
+      "icon": "MP",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "github",
+      "title": "Cerca su GitHub",
+      "description": "Scrivi la ricerca, per esempio: cerca su github nokk",
+      "keywords": ["github", "cerca", "repo", "repository", "codice", "browser"],
+      "icon": "GH",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

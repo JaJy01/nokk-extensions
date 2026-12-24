@@ -1,0 +1,47 @@
+{
+  "name": "rete",
+  "title": "Rete",
+  "description": "Informazioni di rete in sola lettura: IP, WiFi e ping",
+  "version": "1.0.0",
+  "icon": "RT",
+  "script": "rete.ps1",
+  "timeout": 15,
+  "commands": [
+    {
+      "name": "ip",
+      "title": "Mostra gli IP",
+      "description": "Mostra gli IP locali e, se disponibile, l'IP pubblico",
+      "keywords": ["ip", "rete", "locale", "pubblico", "indirizzo"],
+      "icon": "IP",
+      "confirm": false,
+      "timeout": 15
+    },
+    {
+      "name": "wifi",
+      "title": "Mostra il WiFi connesso",
+      "description": "Mostra il nome della rete WiFi attuale",
+      "keywords": ["wifi", "rete", "ssid", "connessione", "wireless"],
+      "icon": "WF",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "ping",
+      "title": "Ping a un host",
+      "description": "Scrivi l'host, per esempio: ping google.com (4 pacchetti)",
+      "keywords": ["ping", "rete", "host", "connessione", "velocita"],
+      "icon": "PG",
+      "confirm": false,
+      "timeout": 15
+    },
+    {
+      "name": "aiuto",
+      "title": "Rete: aiuto",
+      "description": "Come usare i comandi di rete",
+      "keywords": ["rete", "aiuto", "ip", "wifi", "ping", "come"],
+      "icon": "RT",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

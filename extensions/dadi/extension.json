@@ -1,0 +1,38 @@
+{
+  "name": "dadi",
+  "title": "Dadi e sorteggi",
+  "description": "Tira dadi, lancia una moneta e scegli tra piu opzioni",
+  "version": "1.0.0",
+  "icon": "D6",
+  "script": "dadi.ps1",
+  "timeout": 10,
+  "commands": [
+    {
+      "name": "dado",
+      "title": "Tira un dado",
+      "description": "Scrivi per esempio: dado, 2d6, d20, dado 20",
+      "keywords": ["dado", "dadi", "tira", "d20", "2d6", "lancio", "caso"],
+      "icon": "D6",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "moneta",
+      "title": "Lancia una moneta",
+      "description": "Esce testa o croce",
+      "keywords": ["moneta", "testa", "croce", "lancia", "sorteggio"],
+      "icon": "MC",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "scegli",
+      "title": "Scegli tra opzioni",
+      "description": "Scrivi le opzioni separate da virgole, per esempio: scegli tra pizza, pasta, sushi",
+      "keywords": ["scegli", "sorteggia", "opzioni", "decisione", "tra", "oppure"],
+      "icon": "SC",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "name": "quick-note",
   "title": "Note rapide",
-  "description": "Salva, elenca e apri le tue note rapide",
-  "version": "1.0.0",
+  "description": "Salva, cerca, elenca, cancella e apri le tue note rapide",
+  "version": "1.1.0",
   "icon": "NT",
   "script": "quick-note.ps1",
   "timeout": 15,
@@ -13,7 +13,8 @@
       "description": "Scrivi il testo dopo il comando, per esempio: nota comprare il pane",
       "keywords": ["nota", "note", "appunta", "salva", "scrivi"],
       "icon": "NT",
-      "confirm": false
+      "confirm": false,
+      "timeout": 10
     },
     {
       "name": "list",
@@ -21,7 +22,8 @@
       "description": "Mostra le ultime note salvate",
       "keywords": ["nota", "note", "elenco", "leggi", "ultime"],
       "icon": "NT",
-      "confirm": false
+      "confirm": false,
+      "timeout": 10
     },
     {
       "name": "open",
@@ -29,7 +31,26 @@
       "description": "Apre il file con tutte le note",
       "keywords": ["nota", "note", "apri", "file"],
       "icon": "NT",
-      "confirm": false
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "search",
+      "title": "Cerca nelle note",
+      "description": "Scrivi cosa cercare, per esempio: nota cerca pane",
+      "keywords": ["nota", "note", "cerca", "trova", "ricerca"],
+      "icon": "NT",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "delete-last",
+      "title": "Cancella l'ultima nota",
+      "description": "Cancella l'ultima nota salvata",
+      "keywords": ["nota", "note", "cancella", "elimina", "ultima", "togli"],
+      "icon": "NT",
+      "confirm": true,
+      "timeout": 10
     }
   ]
 }
