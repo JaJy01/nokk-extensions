@@ -1,8 +1,8 @@
 {
   "name": "accordatore",
   "title": "Accordatore",
-  "description": "Accordatore per violino: suona le 12 note e imposta la frequenza del La (per esempio 442 Hz)",
-  "version": "1.0.0",
+  "description": "Accordatore per violino: suona le 12 note, accorda le 4 corde e imposta la frequenza del La (per esempio 442 Hz)",
+  "version": "1.1.0",
   "icon": "AC",
   "script": "accordatore.ps1",
   "timeout": 20,
@@ -12,6 +12,15 @@
       "title": "Accordatore: suona una nota",
       "description": "Scrivi la nota, per esempio: accordatore la - mi 5 per l'ottava",
       "keywords": ["accordatore", "accordare", "la", "violino", "nota", "frequenza", "440", "442", "do", "re", "mi", "fa", "sol", "si", "diesis", "bemolle"],
+      "icon": "AC",
+      "confirm": false,
+      "timeout": 20
+    },
+    {
+      "name": "accorda",
+      "title": "Accordatore: accorda il violino",
+      "description": "Suona in sequenza le 4 corde del violino: Sol3, Re4, La4, Mi5 con il La attuale",
+      "keywords": ["accordatore", "accorda", "accordo", "corde", "violino", "sol", "re", "la", "mi", "sol3", "re4", "la4", "mi5"],
       "icon": "AC",
       "confirm": false,
       "timeout": 20
@@ -37,7 +46,7 @@
     {
       "name": "aiuto",
       "title": "Accordatore",
-      "description": "Come usare l'accordatore: note, ottave e frequenza di riferimento",
+      "description": "Come usare l'accordatore: note, ottave, corde e frequenza di riferimento",
       "keywords": ["accordatore", "accordare", "la", "violino", "nota", "frequenza", "440", "442", "aiuto", "come"],
       "icon": "AC",
       "confirm": false,

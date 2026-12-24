@@ -1,0 +1,38 @@
+{
+  "name": "caffeina",
+  "title": "Caffeina",
+  "description": "Mantiene lo schermo acceso e impedisce la sospensione fino a disattivazione",
+  "version": "1.0.0",
+  "icon": "CF",
+  "script": "caffeina.ps1",
+  "timeout": 15,
+  "commands": [
+    {
+      "name": "attiva",
+      "title": "Attiva la caffeina",
+      "description": "Impedisce lo spegnimento dello schermo e la sospensione",
+      "keywords": ["caffeina", "attiva", "accendi", "schermo", "acceso", "sospensione", "caffe"],
+      "icon": "CF",
+      "confirm": false,
+      "timeout": 15
+    },
+    {
+      "name": "disattiva",
+      "title": "Disattiva la caffeina",
+      "description": "Permette di nuovo lo spegnimento dello schermo e la sospensione",
+      "keywords": ["caffeina", "disattiva", "spegni", "libera", "schermo", "sospensione"],
+      "icon": "CF",
+      "confirm": false,
+      "timeout": 15
+    },
+    {
+      "name": "stato",
+      "title": "Stato della caffeina",
+      "description": "Dice se la caffeina e attiva",
+      "keywords": ["caffeina", "stato", "attiva", "controlla", "info"],
+      "icon": "CF",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

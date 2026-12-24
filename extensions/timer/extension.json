@@ -1,8 +1,8 @@
 {
   "name": "timer",
   "title": "Timer",
-  "description": "Avvia un timer e mostra un avviso alla scadenza",
-  "version": "1.0.0",
+  "description": "Avvia uno o piu timer con nome e mostra un avviso alla scadenza",
+  "version": "1.1.0",
   "icon": "TM",
   "script": "timer.ps1",
   "timeout": 15,
@@ -10,10 +10,11 @@
     {
       "name": "start",
       "title": "Avvia timer",
-      "description": "Scrivi la durata, per esempio: timer 5",
-      "keywords": ["timer", "promemoria", "minuti", "secondi", "conto alla rovescia"],
+      "description": "Scrivi la durata e un nome facoltativo, per esempio: timer 5 oppure timer 10 pasta",
+      "keywords": ["timer", "promemoria", "minuti", "secondi", "conto alla rovescia", "nome", "multipli"],
       "icon": "TM",
-      "confirm": false
+      "confirm": false,
+      "timeout": 15
     }
   ]
 }

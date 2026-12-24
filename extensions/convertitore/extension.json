@@ -1,0 +1,38 @@
+{
+  "name": "convertitore",
+  "title": "Convertitore",
+  "description": "Conversioni di unita e valute: lunghezza, peso, temperatura, tempo, volume, euro e dollari",
+  "version": "1.0.0",
+  "icon": "CV",
+  "script": "convertitore.ps1",
+  "timeout": 15,
+  "commands": [
+    {
+      "name": "converti",
+      "title": "Converti un valore",
+      "description": "Scrivi la conversione, per esempio: 10 km in miglia, 80 euro in dollari, 20 gradi in fahrenheit",
+      "keywords": ["converti", "convertitore", "unita", "misure", "km", "miglia", "kg", "libbre", "gradi", "fahrenheit", "euro", "dollari", "litri", "galloni", "ore", "minuti"],
+      "icon": "CV",
+      "confirm": false,
+      "timeout": 15
+    },
+    {
+      "name": "valuta",
+      "title": "Imposta il tasso euro/dollaro",
+      "description": "Scrivi il tasso, per esempio: 1 euro = 1.08 dollari (salvato in locale, nessuna rete)",
+      "keywords": ["valuta", "cambio", "tasso", "euro", "dollari", "eur", "usd", "convertitore"],
+      "icon": "EU",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "aiuto",
+      "title": "Convertitore: aiuto",
+      "description": "Come usare il convertitore e quali unita sono supportate",
+      "keywords": ["convertitore", "converti", "aiuto", "come", "unita", "valute", "esempi"],
+      "icon": "CV",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}
