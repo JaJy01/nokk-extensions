@@ -21,7 +21,7 @@
     "name": "accordatore",
     "title": "Accordatore",
     "description": "Accordatore per violino: suona le 12 note, accorda le 4 corde e imposta la frequenza del La (per esempio 442 Hz)",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "author": "Jenny (JaJy01)",
     "path": "extensions/accordatore",
     "files": ["extension.json", "accordatore.ps1"]

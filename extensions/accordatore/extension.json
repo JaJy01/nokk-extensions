@@ -2,10 +2,10 @@
   "name": "accordatore",
   "title": "Accordatore",
   "description": "Accordatore per violino: suona le 12 note, accorda le 4 corde e imposta la frequenza del La (per esempio 442 Hz)",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "icon": "AC",
   "script": "accordatore.ps1",
-  "timeout": 20,
+  "timeout": 30,
   "commands": [
     {
       "name": "suona",
@@ -23,7 +23,7 @@
       "keywords": ["accordatore", "accorda", "accordo", "corde", "violino", "sol", "re", "la", "mi", "sol3", "re4", "la4", "mi5"],
       "icon": "AC",
       "confirm": false,
-      "timeout": 20
+      "timeout": 30
     },
     {
       "name": "frequenza",

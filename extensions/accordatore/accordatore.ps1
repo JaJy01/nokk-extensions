@@ -104,20 +104,32 @@ function Show-Notes([double]$a4) {
     }
 }
 
+# Generates one WAV for the whole sequence and plays it with winmm PlaySound.
+# No dependency on System.Media.SoundPlayer, so it works on Windows PowerShell
+# 5.1 and on PowerShell 7. One PlaySound call covers all notes of a sequence.
 $toneCode = @'
 using System;
 using System.IO;
-using System.Media;
+using System.Runtime.InteropServices;
 
 public static class NokkAccordatoreTone {
-    public static void Play(double frequency, int milliseconds) {
+    [DllImport("winmm.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool PlaySound(string pszSound, IntPtr hmod, uint fdwSound);
+
+    public static bool Play(double[] frequencies, int toneMs, int gapMs) {
+        const uint SndSync = 0x00000000;
+        const uint SndNoDefault = 0x00000002;
+        const uint SndFileName = 0x00020000;
         int sampleRate = 44100;
-        int samples = (int)(sampleRate * (milliseconds / 1000.0));
+        int toneSamples = (int)(sampleRate * (toneMs / 1000.0));
+        int gapSamples = (int)(sampleRate * (gapMs / 1000.0));
+        int gaps = frequencies.Length > 1 ? (frequencies.Length - 1) * gapSamples : 0;
+        int totalSamples = frequencies.Length * toneSamples + gaps;
         string path = Path.Combine(Path.GetTempPath(), "nokk-accordatore-" + Guid.NewGuid().ToString("N") + ".wav");
         try {
             using (var stream = new FileStream(path, FileMode.Create, FileAccess.Write))
             using (var writer = new BinaryWriter(stream)) {
-                int dataSize = samples * 2;
+                int dataSize = totalSamples * 2;
                 writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));
                 writer.Write(36 + dataSize);
                 writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVE"));
@@ -131,20 +143,24 @@ public static class NokkAccordatoreTone {
                 writer.Write((short)16);
                 writer.Write(System.Text.Encoding.ASCII.GetBytes("data"));
                 writer.Write(dataSize);
-                double step = 2.0 * Math.PI * frequency / sampleRate;
                 double fade = sampleRate * 0.02;
-                for (int i = 0; i < samples; i++) {
-                    double envelope = 1.0;
-                    if (i < fade) envelope = i / fade;
-                    else if (i > samples - fade) envelope = (samples - i) / fade;
-                    double value = Math.Sin(step * i) * 0.35 * envelope;
-                    writer.Write((short)(value * short.MaxValue));
+                for (int n = 0; n < frequencies.Length; n++) {
+                    double step = 2.0 * Math.PI * frequencies[n] / sampleRate;
+                    for (int i = 0; i < toneSamples; i++) {
+                        double envelope = 1.0;
+                        if (i < fade) envelope = i / fade;
+                        else if (i > toneSamples - fade) envelope = (toneSamples - i) / fade;
+                        double value = Math.Sin(step * i) * 0.35 * envelope;
+                        writer.Write((short)(value * short.MaxValue));
+                    }
+                    if (n < frequencies.Length - 1) {
+                        for (int i = 0; i < gapSamples; i++) {
+                            writer.Write((short)0);
+                        }
+                    }
                 }
             }
-            using (var player = new SoundPlayer(path)) {
-                player.Load();
-                player.PlaySync();
-            }
+            return PlaySound(path, IntPtr.Zero, SndFileName | SndSync | SndNoDefault);
         } finally {
             try {
                 if (File.Exists(path)) File.Delete(path);
@@ -153,6 +169,20 @@ public static class NokkAccordatoreTone {
     }
 }
 '@
+
+function Invoke-Tone([double[]]$frequencies, [int]$toneMs, [int]$gapMs) {
+    try {
+        if (-not ("NokkAccordatoreTone" -as [type])) {
+            Add-Type -TypeDefinition $toneCode -Language CSharp
+        }
+        $ok = [NokkAccordatoreTone]::Play($frequencies, $toneMs, $gapMs)
+        if (-not $ok) {
+            Write-Output "Audio non riprodotto: Windows non ha riprodotto il suono."
+        }
+    } catch {
+        Write-Output "Audio non disponibile: impossibile riprodurre il suono in questo ambiente."
+    }
+}
 
 $a4 = Get-A4
 $command = "$env:NOKK_EXTENSION_COMMAND".Trim().ToLowerInvariant()
@@ -179,9 +209,6 @@ switch ($command) {
         Write-Output "La4 impostato a $(Format-Freq $value) Hz. Tutte le note seguono questo valore."
     }
     "accorda" {
-        if (-not ("NokkAccordatoreTone" -as [type])) {
-            Add-Type -TypeDefinition $toneCode -Language CSharp
-        }
         $strings = @(
             @{ Name = "Sol3"; Pitch = 7; Octave = 3 },
             @{ Name = "Re4"; Pitch = 2; Octave = 4 },
@@ -189,13 +216,15 @@ switch ($command) {
             @{ Name = "Mi5"; Pitch = 4; Octave = 5 }
         )
         $stringMs = 1500
+        $gapMs = 250
+        $frequencies = @()
         Write-Output "Accordo del violino (La = $(Format-Freq $a4) Hz):"
         foreach ($s in $strings) {
             $frequency = Get-NoteFrequency $a4 $s.Pitch $s.Octave
-            [NokkAccordatoreTone]::Play($frequency, $stringMs)
+            $frequencies += $frequency
             Write-Output "$($s.Name) - $(Format-Freq $frequency) Hz"
-            Start-Sleep -Milliseconds 250
         }
+        Invoke-Tone $frequencies $stringMs $gapMs
     }
     "note" {
         Show-Notes $a4
@@ -208,11 +237,8 @@ switch ($command) {
             exit 0
         }
         $frequency = Get-NoteFrequency $a4 $note.Pitch $note.Octave
-        if (-not ("NokkAccordatoreTone" -as [type])) {
-            Add-Type -TypeDefinition $toneCode -Language CSharp
-        }
-        [NokkAccordatoreTone]::Play($frequency, $ToneMs)
         Write-Output "$($note.Name)$($note.Octave) - $(Format-Freq $frequency) Hz - $([int]($ToneMs / 1000)) secondi"
+        Invoke-Tone @($frequency) $ToneMs 0
     }
     default {
         Show-Help $a4
