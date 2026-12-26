@@ -1,0 +1,29 @@
+{
+  "name": "dado",
+  "title": "Dado",
+  "description": "Tira un dado a 4, 6, 8, 10, 12, 20 o 100 facce e mostra il risultato",
+  "version": "1.0.0",
+  "icon": "D6",
+  "script": "dado.ps1",
+  "timeout": 10,
+  "commands": [
+    {
+      "name": "dado",
+      "title": "Tira un dado",
+      "description": "Scrivi per esempio: dado, d6, d20, 2d6, dado 100",
+      "keywords": ["dado", "dadi", "tira", "lancia", "d4", "d6", "d8", "d10", "d12", "d20", "d100", "caso"],
+      "icon": "D6",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "tira",
+      "title": "Tira un dado",
+      "description": "Alias di dado: tira d6, tira 2d20",
+      "keywords": ["tira", "dado", "dadi", "lancia", "caso"],
+      "icon": "D6",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

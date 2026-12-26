@@ -1,0 +1,47 @@
+{
+  "name": "moneta",
+  "title": "Moneta",
+  "description": "Lancia una moneta (testa o croce) e conta le volte",
+  "version": "1.0.0",
+  "icon": "MC",
+  "script": "moneta.ps1",
+  "timeout": 10,
+  "commands": [
+    {
+      "name": "moneta",
+      "title": "Lancia una moneta",
+      "description": "Esce testa o croce e aggiorna il conteggio",
+      "keywords": ["moneta", "testa", "croce", "lancia", "sorteggio", "conteggio"],
+      "icon": "MC",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "lancia",
+      "title": "Lancia una moneta",
+      "description": "Alias di moneta",
+      "keywords": ["lancia", "moneta", "testa", "croce"],
+      "icon": "MC",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "statistiche",
+      "title": "Mostra il conteggio",
+      "description": "Mostra quante volte e uscita testa o croce",
+      "keywords": ["statistiche", "conteggio", "moneta", "testa", "croce", "totali"],
+      "icon": "MC",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "azzera",
+      "title": "Azzera il conteggio",
+      "description": "Azzera testa, croce e totale",
+      "keywords": ["azzera", "reset", "moneta", "conteggio"],
+      "icon": "MC",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}

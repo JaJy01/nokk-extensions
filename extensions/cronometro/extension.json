@@ -1,0 +1,56 @@
+{
+  "name": "cronometro",
+  "title": "Cronometro",
+  "description": "Avvia, ferma, azzera e registra i giri di un cronometro",
+  "version": "1.0.0",
+  "icon": "CR",
+  "script": "cronometro.ps1",
+  "timeout": 10,
+  "commands": [
+    {
+      "name": "avvia",
+      "title": "Avvia il cronometro",
+      "description": "Avvia o riprende il cronometro",
+      "keywords": ["cronometro", "avvia", "start", "parti", "riprendi"],
+      "icon": "CR",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "ferma",
+      "title": "Ferma il cronometro",
+      "description": "Ferma il cronometro e mostra il tempo trascorso",
+      "keywords": ["cronometro", "ferma", "stop", "pausa"],
+      "icon": "CR",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "azzera",
+      "title": "Azzera il cronometro",
+      "description": "Azzera il tempo e i giri registrati",
+      "keywords": ["cronometro", "azzera", "reset", "cancella"],
+      "icon": "CR",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "giri",
+      "title": "Registra un giro",
+      "description": "Registra il tempo del giro corrente",
+      "keywords": ["cronometro", "giro", "giri", "lap", "parziale"],
+      "icon": "CR",
+      "confirm": false,
+      "timeout": 10
+    },
+    {
+      "name": "stato",
+      "title": "Stato del cronometro",
+      "description": "Mostra lo stato e i giri registrati",
+      "keywords": ["cronometro", "stato", "tempo", "giri", "elenco"],
+      "icon": "CR",
+      "confirm": false,
+      "timeout": 10
+    }
+  ]
+}
